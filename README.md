@@ -17,8 +17,29 @@ Import [example.json](example.json). The open payroll risk scores 15. The closed
 3. Record the next action. For acceptance, include the approving role and rationale. Revisit both open and accepted items on the review date.
 4. Close only after recording the evidence reference in the action. Export again.
 
-The register sorts active items by impact × likelihood, then lists closed items. Review dates use UTC. Scores are ordinal prompts for discussion. Equal scores may represent very different outcomes.
+The register sorts open and accepted items together by descending impact × likelihood, then lists closed items. The open count excludes accepted items. Review dates are compared with the UTC date when the page loads. Scores are ordinal prompts for discussion. Equal scores may represent very different outcomes.
+
+## Import format
+
+Use a UTF-8 JSON array up to 1,000,000 bytes. Each object must contain exactly these fields.
+
+| Fields | Accepted values |
+| --- | --- |
+| `risk`, `owner`, `action` | Nonblank, single-line strings |
+| `due` | Valid calendar date in `YYYY-MM-DD` format, years 0001–9999 |
+| `impact`, `likelihood` | Integers from 1 to 5 |
+| `status` | `Open`, `Accepted` or `Closed` |
+
+A failed import leaves the current register intact. Confirming an empty array clears the register. Clearing the page does not remove files you have downloaded.
 
 ## Boundaries
 
-Single-user prototype. No authentication, encryption, audit history or compliance certification. Use fictional data. The page keeps entries in memory and exported files are plain text. Test import validation and simulated form interactions with `node test.js && node interaction.test.js` on Node 20+.
+Single-user prototype. No authentication, encryption, audit history or compliance certification. Use fictional data. The page keeps entries in memory and exported files are plain text.
+
+## Run the checks
+
+From the repository root, run `node test.js && node interaction.test.js` with Node 20 or later. No packages are required. The tests cover validation, editing, import, export and cancellation using a simulated DOM. Use the walkthrough above to check your browser's file picker and downloads.
+
+## License
+
+[MIT License](LICENSE)

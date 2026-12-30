@@ -12,7 +12,10 @@ document.querySelector('#upload').onchange=async e=>{
     if(file.size>1000000) throw Error('Use a file of at most 1 MB')
     const items=check(JSON.parse(await file.text()))
     if(confirm('Replace current register with '+items.length+' entries?')) { rows=items; form.reset(); render() }
-  } catch(err) {alert(err.message)}
+  } catch(err) {
+    // JSON.parse errors may quote input. Keep file contents out of alerts.
+    alert(err instanceof SyntaxError ? 'Invalid JSON. Check the file format.' : err.message)
+  }
   finally {e.target.value=''}
 }
 const form=document.querySelector('form')
