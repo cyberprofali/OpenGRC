@@ -14,7 +14,7 @@ const dir='OpenGRC'
   const form={elements,reset(){this.onreset()}}
   const nodes={form,tbody:table}
   const document={querySelector:k=>nodes[k]??={},createElement:()=>({setAttribute(){}})}
-  const context=vm.createContext({document,confirm:()=>true,alert:s=>{throw Error(s)}})
+  const context=vm.createContext({document,Blob,confirm:()=>true,alert:s=>{throw Error(s)}})
   vm.runInContext(read('model.js')+'\n'+read('app.js'),context)
   const riskApp = dir==='OpenGRC'
   const evaluate = code => vm.runInContext(code,context)
@@ -25,6 +25,7 @@ const dir='OpenGRC'
     assert.deepEqual(table.rows.map(row=>row[0].textContent),['P1','P3'])
     assert.deepEqual(table.rows.map(row=>row[3].textContent),[73,49])
   }
+  assert.equal(nodes.output.textContent,riskApp?'1 entry · 1 open risk':'2 entries · 1 P1 finding')
   const original=table.rows.length
   assert.equal(original,dir==='OpenGRC'?1:2)
   table.rows[0].at(-1).buttons[0].onclick()

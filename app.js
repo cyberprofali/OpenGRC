@@ -3,7 +3,8 @@ const check = validate
 const rank = r => r.status==='Closed' ? 0 : r.impact*r.likelihood
 const today = new Date().toISOString().slice(0,10)
 const cells = r => [r.risk,r.owner,r.impact*r.likelihood,r.action,r.due+(r.status!=='Closed'&&r.due<today?' • overdue':''),r.status]
-const summary = () => rows.filter(r=>r.status==='Open').length+' open risks'
+const countLabel = (n, label, plural=label+'s') => n+' '+(n===1?label:plural)
+const summary = () => countLabel(rows.filter(r=>r.status==='Open').length,'open risk')
 document.querySelector('#upload').onchange=async e=>{
   try {
     const file=e.target.files[0]
@@ -25,8 +26,10 @@ form.onsubmit=e=>{
     entry[field.name]=field.type==='checkbox'?field.checked:field.type==='number'?field.valueAsNumber:field.value.trim()
   try {
     const item=check([entry])[0]
-    if(editing===null) rows.push(item)
-    else rows[editing]=item
+    const next=rows.slice()
+    next[editing===null ? rows.length : editing]=item
+    if(new Blob([JSON.stringify(next)]).size>1000000) throw Error('Register exceeds the 1 MB import limit')
+    rows=next
     form.reset()
     render()
   } catch(err){alert(err.message)}
@@ -35,7 +38,7 @@ function render(){
   const body=document.querySelector('tbody')
   body.replaceChildren()
   rows.sort((a,b)=>rank(b)-rank(a))
-  document.querySelector('output').textContent=rows.length+' entries · '+summary()
+  document.querySelector('output').textContent=countLabel(rows.length,'entry','entries')+' · '+summary()
   rows.forEach((item,i)=>{
     const tr=body.insertRow()
     for(const value of cells(item)) tr.insertCell().textContent=value
@@ -65,7 +68,7 @@ function render(){
 document.querySelector('#clear').onclick=()=>{if(confirm('Clear all entries?')){rows=[];form.reset();render()}}
 document.querySelector('#download').onclick=()=>{
   const link=document.createElement('a')
-  link.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}))
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(rows)],{type:'application/json'}))
   link.download=document.title+'.json'
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),1000)
