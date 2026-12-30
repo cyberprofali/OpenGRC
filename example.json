@@ -1,0 +1,5 @@
+[
+  {"risk":"Payroll misses cutoff","owner":"Finance","action":"Time a rehearsal","due":"2027-03-01","status":"Open","impact":5,"likelihood":3},
+  {"risk":"Reporting delayed","owner":"Analytics","action":"Review acceptance with sponsor","due":"2027-03-15","status":"Accepted","impact":2,"likelihood":3},
+  {"risk":"Unverified fallback contact","owner":"IT","action":"Retest completed in fictional ticket 14","due":"2027-01-14","status":"Closed","impact":5,"likelihood":4}
+]
