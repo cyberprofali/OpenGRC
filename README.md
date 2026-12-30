@@ -2,7 +2,13 @@
 
 Bring one question to the review meeting. Who will do what, and when will we revisit the decision?
 
-Open **index.html** locally. Edit the recovery example or clear it. Record a risk, owner, action, review date and status. Export a JSON snapshot before closing, then import it at the next meeting. Import replaces the list after confirmation. Files must be under 1 MB.
+**Offline prototype** · [Review a sample register](example.json) · [Inspect the validation logic](model.js)
+
+Download the ZIP from **Code**, extract it and open **index.html** with both JavaScript files beside it. Edit the recovery example or clear it. Record a risk, owner, action, review date and status. Export a JSON snapshot before closing, then import it at the next meeting. Import replaces the list after confirmation. Files must be at most 1 MB.
+
+## Two-minute walkthrough
+
+Import [example.json](example.json). The open payroll risk scores 15. The closed risk retains its historical score of 20 and appears last. Edit payroll likelihood from 3 to 2, save, then export and import that file. The revised score should be 10, and the owner should still be Finance. Reloading the page discards changes.
 
 ## Run a review
 
@@ -15,4 +21,4 @@ The register sorts active items by impact × likelihood, then lists closed items
 
 ## Boundaries
 
-Single-user prototype. No authentication, encryption, audit history or compliance certification. Use fictional data. The page keeps entries in memory and exported files are plain text. Test import validation with `node test.js` on Node 20+.
+Single-user prototype. No authentication, encryption, audit history or compliance certification. Use fictional data. The page keeps entries in memory and exported files are plain text. Test import validation and simulated form interactions with `node test.js && node interaction.test.js` on Node 20+.

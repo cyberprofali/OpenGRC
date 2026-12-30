@@ -8,7 +8,7 @@ document.querySelector('#upload').onchange=async e=>{
   try {
     const file=e.target.files[0]
     if (!file) return
-    if(file.size>1000000) throw Error('Use a file under 1 MB')
+    if(file.size>1000000) throw Error('Use a file of at most 1 MB')
     const items=check(JSON.parse(await file.text()))
     if(confirm('Replace current register with '+items.length+' entries?')) { rows=items; form.reset(); render() }
   } catch(err) {alert(err.message)}
@@ -43,6 +43,7 @@ function render(){
     for(const label of ['Edit','Remove']){
       const button=document.createElement('button')
       button.textContent=label
+      button.setAttribute('aria-label',label+' '+(item.finding || item.risk))
       button.onclick=()=>{
         if(label==='Remove'){
           if(confirm('Remove this entry?')){rows.splice(i,1);form.reset();render()}
